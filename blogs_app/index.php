@@ -122,9 +122,23 @@ if ($response_headers) {
 .page-btn.disabled { opacity: .35; pointer-events: none; }
 .page-dots { color: #d4af37; padding: 0 4px; }
 </style>
+<!-- Page loader (same look as the Next.js site's PageLoader) -->
+<style>
+#page-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#2a2118 0%,#15130f 70%);transition:transform .9s cubic-bezier(.76,0,.24,1),visibility .9s}
+html[data-loaded] #page-loader{transform:translateY(-100%);visibility:hidden;pointer-events:none}
+#page-loader .pl-stage{position:relative;display:grid;place-items:center;width:150px;height:130px;perspective:700px}
+#page-loader .pl-glow{position:absolute;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(215,195,154,.35),transparent 65%);animation:pl-breathe 2.8s ease-in-out infinite}
+#page-loader img{position:relative;width:116px;height:auto;filter:drop-shadow(0 8px 18px rgba(185,154,98,.45));animation:pl-turn 2.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes pl-turn{0%,15%{transform:rotateY(0)}65%,100%{transform:rotateY(360deg)}}
+@keyframes pl-breathe{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.1);opacity:1}}
+@media (prefers-reduced-motion:reduce){#page-loader img,#page-loader .pl-glow{animation:none}html[data-loaded] #page-loader{transform:none;opacity:0}}
+</style>
+<noscript><style>#page-loader{display:none}</style></noscript>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5D7ZX27B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div id="page-loader" aria-hidden="true"><div class="pl-stage"><span class="pl-glow"></span><img src="/images/_opt/logo-384.webp" alt="" width="120" height="96"></div></div>
+<script>(function(){var d=document.documentElement,s=Date.now(),done=false;function hide(){if(done)return;done=true;setTimeout(function(){d.setAttribute("data-loaded","")},Math.max(0,1600-(Date.now()-s)))}if(document.readyState==="complete")hide();else window.addEventListener("load",hide);setTimeout(hide,6000)})();</script>
 <div class="body">
 
 <header id="main-header">

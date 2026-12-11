@@ -13,6 +13,13 @@ RewriteRule ^journal/.+$ /blogs/ [R=301,L]
 RewriteRule ^blog/?$ /blogs/ [R=301,L]
 RewriteRule ^blog/(.+)$ /blogs/$1 [R=301,L]
 
+# The host ignores ErrorDocument above, so send missing URLs to 404.php,
+# which returns 404.html with a 404 status. /blogs/ has its own handling.
+RewriteCond %{REQUEST_URI} !^/blogs(/|$)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /404.php [L]
+
 # Security headers
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"

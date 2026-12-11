@@ -6,6 +6,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
 import JsonLd from "@/components/JsonLd";
+import PageLoader from "@/components/PageLoader";
+import NavLoader from "@/components/NavLoader";
 import { site, locationsContact } from "@/data/site";
 
 const batangas = localFont({
@@ -78,8 +80,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   };
 
   return (
-    <html lang="en" className={`${batangas.variable} ${cormorant.variable} ${jost.variable}`}>
+    <html
+      lang="en"
+      className={`${batangas.variable} ${cormorant.variable} ${jost.variable}`}
+      suppressHydrationWarning
+    >
       <head>
+        <noscript>
+          <style>{`#page-loader{display:none}`}</style>
+        </noscript>
         {/* Google Tag Manager */}
         <script
           async
@@ -109,6 +118,8 @@ gtag("config", "G-MPPR4KVC9E");`,
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+        <PageLoader />
+        <NavLoader />
         <JsonLd data={organizationLd} />
         <Header />
         <main className="flex-1">{children}</main>

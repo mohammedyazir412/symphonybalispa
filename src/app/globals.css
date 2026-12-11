@@ -489,3 +489,135 @@
   color: transparent;
   animation: nf-sheen 6s linear infinite;
 }
+
+/* ---------- Page loader (src/components/PageLoader.tsx) ---------- */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 42%, #2a2118 0%, #15130f 70%);
+  transition:
+    transform 0.9s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0.9s;
+}
+
+/* Exit: the dark panel lifts away like a curtain */
+html[data-loaded] #page-loader {
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: page-loader-rise 0.8s ease-out both;
+}
+
+html[data-loaded] .page-loader__inner {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Between pages (NavLoader.tsx): fade the loader back in over the page,
+   then removing data-navigating lifts it away like the first load. */
+html[data-navigating] #page-loader {
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
+  animation: page-loader-fade-in 0.3s ease both;
+}
+
+html[data-navigating] .page-loader__inner {
+  opacity: 1;
+}
+
+.page-loader__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 130px;
+  perspective: 700px;
+}
+
+/* Soft gold halo that breathes behind the logo */
+.page-loader__glow {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(215 195 154 / 0.35), transparent 65%);
+  animation: page-loader-breathe 2.8s ease-in-out infinite;
+}
+
+.page-loader__logo {
+  position: relative;
+  width: 116px;
+  height: auto;
+  animation: page-loader-turn 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  filter: drop-shadow(0 8px 18px rgb(185 154 98 / 0.45));
+}
+
+@keyframes page-loader-turn {
+  0%,
+  15% {
+    transform: rotateY(0deg);
+  }
+  65%,
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes page-loader-breathe {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes page-loader-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-loader-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #page-loader {
+    transition: opacity 0.4s ease, visibility 0.4s;
+  }
+  html[data-loaded] #page-loader {
+    transform: none;
+    opacity: 0;
+  }
+  .page-loader__inner,
+  .page-loader__logo,
+  .page-loader__glow {
+    animation: none;
+  }
+}

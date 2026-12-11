@@ -247,7 +247,7 @@ export default function Hero({
           <div
             className={cn(
               "flex flex-wrap items-center gap-x-8 gap-y-5",
-              centered ? "hero-cta-in mt-6 shrink-0 justify-center" : "mt-9",
+              centered ? "hero-cta-in mt-10 shrink-0 justify-center sm:mt-12" : "mt-9",
             )}
             style={centered ? { animationDelay: `${ctaDelayMs}ms` } : undefined}
           >
