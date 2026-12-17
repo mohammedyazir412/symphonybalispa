@@ -5,6 +5,7 @@ import SectionHeading from "@/components/SectionHeading";
 import Divider from "@/components/Divider";
 import Reveal from "@/components/Reveal";
 import BookingForm from "@/components/BookingForm";
+import SpaGuidelines from "@/components/SpaGuidelines";
 import { IconClock, IconMapPin } from "@/components/icons";
 import { locationsContact, site } from "@/data/site";
 
@@ -29,7 +30,7 @@ export default function BookPage() {
         size="page"
       />
 
-      <section className="bg-ivory py-20 sm:py-28">
+      <section id="request" className="scroll-mt-4 bg-ivory py-20 sm:py-28">
         <div className="container-luxe grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
           <Reveal>
             <Divider className="mb-6" />
@@ -51,7 +52,7 @@ export default function BookPage() {
                 </li>
                 <li className="flex items-start gap-3">
                   <IconClock className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                  Please arrive 10 minutes before your treatment time.
+                  Please arrive 15 minutes before your scheduled appointment.
                 </li>
               </ul>
 
@@ -71,6 +72,8 @@ export default function BookPage() {
           </Reveal>
         </div>
       </section>
+
+      <SpaGuidelines />
     </>
   );
 }

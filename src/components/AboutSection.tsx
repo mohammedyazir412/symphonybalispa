@@ -49,13 +49,13 @@ export default function AboutSection({
         <Reveal
           variant={reverse ? "left" : "right"}
           delay={120}
-          className={cn(reverse && "lg:order-1")}
+          className={cn("lg:relative lg:-top-8", reverse && "lg:order-1")}
         >
           <Divider align="left" className="mb-6" />
           <SectionHeading eyebrow={eyebrow} heading={heading} />
           <div className="mt-6 space-y-4">
             {paragraphs.map((p, i) => (
-              <p key={i} className="text-[0.975rem] leading-relaxed text-ink/70">
+              <p key={i} className="text-base leading-relaxed text-ink/70 sm:text-[1.0625rem]">
                 {p}
               </p>
             ))}

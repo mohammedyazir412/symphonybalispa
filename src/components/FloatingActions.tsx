@@ -9,6 +9,9 @@ import {
 } from "@/components/icons";
 import { site, locationsContact } from "@/data/site";
 
+const menuItemClasses =
+  "flex w-full items-center gap-3.5 px-5 py-3.5 text-left text-[0.95rem] text-ivory transition-colors hover:bg-espresso";
+
 type ModalMode = "whatsapp" | "call" | null;
 
 export default function FloatingActions() {
@@ -27,56 +30,59 @@ export default function FloatingActions() {
 
   return (
     <>
-      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3 sm:bottom-7 sm:right-7">
+      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 sm:bottom-7 sm:right-7">
         {open && (
-          <>
-            <a
-              href={site.social.instagram}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              onClick={() => setOpen(false)}
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white shadow-lg shadow-charcoal/30 transition-transform hover:scale-105"
-            >
-              <IconInstagram className="h-5 w-5" />
-            </a>
+          <div className="w-52 divide-y divide-ivory/10 border border-gold/50 bg-charcoal shadow-xl shadow-charcoal/30">
             <button
               type="button"
-              aria-label="Call us"
-              onClick={() => {
-                setModalMode("call");
-                setOpen(false);
-              }}
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-charcoal/30 transition-transform hover:scale-105"
-            >
-              <IconPhone className="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              aria-label="Chat on WhatsApp"
               onClick={() => {
                 setModalMode("whatsapp");
                 setOpen(false);
               }}
-              className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-charcoal/30 transition-transform hover:scale-105"
+              className={menuItemClasses}
             >
-              <IconWhatsapp className="h-5 w-5" />
+              <IconWhatsapp className="h-5 w-5 shrink-0 text-gold" />
+              WhatsApp
             </button>
-          </>
+            <button
+              type="button"
+              onClick={() => {
+                setModalMode("call");
+                setOpen(false);
+              }}
+              className={menuItemClasses}
+            >
+              <IconPhone className="h-5 w-5 shrink-0 text-gold" />
+              Call us
+            </button>
+            <a
+              href={site.social.instagram}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setOpen(false)}
+              className={menuItemClasses}
+            >
+              <IconInstagram className="h-5 w-5 shrink-0 text-gold" />
+              Instagram
+            </a>
+          </div>
         )}
 
         <button
           type="button"
-          aria-label={open ? "Close contact menu" : "Open contact menu"}
+          aria-label={open ? "Close contact menu" : "Chat with us"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-charcoal/30 transition-transform hover:scale-105"
+          className="flex h-14 min-w-14 items-center justify-center gap-2.5 rounded-full border border-gold bg-charcoal text-ivory shadow-lg shadow-charcoal/30 transition-colors hover:bg-espresso sm:px-6"
         >
           {open ? (
-            <IconClose className="h-6 w-6" />
+            <IconClose className="h-5 w-5 text-gold" />
           ) : (
-            <IconWhatsapp className="h-7 w-7" />
+            <IconWhatsapp className="h-6 w-6 text-gold" />
           )}
+          <span className="hidden text-[0.9rem] font-medium sm:inline">
+            {open ? "Close" : "Chat with us"}
+          </span>
         </button>
       </div>
 

@@ -49,18 +49,24 @@ export default function AmenitySection({
           />
         </Reveal>
 
-        <ul className="mt-14 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {amenities.map((amenity, i) => {
             const Icon = iconMap[amenity.icon];
             return (
               <Reveal as="li" key={amenity.name} delay={i * 90} variant="down">
-                <Icon className="h-7 w-7 text-gold" />
-                <h3 className="mt-4 font-display text-lg text-ivory">
-                  {amenity.name}
-                </h3>
-                <p className="mt-2 text-[0.85rem] leading-relaxed text-ivory/60">
-                  {amenity.description}
-                </p>
+                <div className="group flex h-full items-start gap-5 border border-gold/35 bg-espresso/70 p-6 transition-colors duration-300 hover:border-gold sm:flex-col sm:items-center sm:gap-0 sm:px-7 sm:py-10 sm:text-center">
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-gold/60 text-gold transition-colors duration-300 group-hover:bg-gold group-hover:text-charcoal sm:h-20 sm:w-20">
+                    <Icon className="h-8 w-8 sm:h-9 sm:w-9" />
+                  </span>
+                  <div>
+                    <h3 className="text-balance font-display text-2xl leading-tight text-ivory sm:mt-6">
+                      {amenity.name}
+                    </h3>
+                    <p className="mt-2 text-balance text-base leading-relaxed text-ivory/75 sm:mt-3">
+                      {amenity.description}
+                    </p>
+                  </div>
+                </div>
               </Reveal>
             );
           })}

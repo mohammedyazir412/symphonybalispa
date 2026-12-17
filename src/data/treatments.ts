@@ -41,7 +41,7 @@ export const treatments: Treatment[] = [
     name: "Balinese Massage",
     category: "signature-therapies",
     featured: true,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription:
       "Deep pressure techniques that release knots, improve circulation and ease muscle tension.",
     description:
@@ -62,7 +62,7 @@ export const treatments: Treatment[] = [
     name: "Thai Traditional Massage",
     category: "signature-therapies",
     featured: true,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription:
       "Deep tissue pressure combined with muscle and joint stretching, performed traditionally.",
     description:
@@ -82,7 +82,7 @@ export const treatments: Treatment[] = [
     name: "Aroma Therapy Massage",
     category: "signature-therapies",
     featured: true,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription:
       "A soothing massage incorporating scented essential oils.",
     description:
@@ -102,7 +102,7 @@ export const treatments: Treatment[] = [
     name: "Swedish Relaxation Massage",
     category: "signature-therapies",
     featured: true,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription: "Classic full-body massage that relaxes muscles and mind.",
     description:
       "Classic full-body massage that relaxes muscles and mind. Swedish massage is one of the most common types of massage therapy. It's often used to relax you, relieve stress and relieve pain.",
@@ -121,7 +121,7 @@ export const treatments: Treatment[] = [
     name: "Hot Oil Massage",
     category: "signature-therapies",
     featured: true,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription:
       "Warm oils applied to relax muscles, improve circulation and nourish the skin.",
     description:
@@ -141,7 +141,7 @@ export const treatments: Treatment[] = [
     name: "Four Hand Massage",
     category: "exclusive-experience",
     featured: false,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription:
       "Two therapists, synchronised movements, matched pressure and pace.",
     description:
@@ -161,7 +161,7 @@ export const treatments: Treatment[] = [
     name: "Six Hand Massage",
     category: "exclusive-experience",
     featured: false,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription:
       "Three therapists, synchronised movements, matched pressure and pace.",
     description:
@@ -181,7 +181,7 @@ export const treatments: Treatment[] = [
     name: "Herbal Potli Massage",
     category: "luxury-rituals",
     featured: false,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription:
       "Heated herbal cloth bundles pressed onto the body for warmth and relief.",
     description:
@@ -201,7 +201,7 @@ export const treatments: Treatment[] = [
     name: "Wax Candle Massage",
     category: "luxury-rituals",
     featured: false,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription:
       "Warm, silky oil melted from specialty massage candles, nourishing the skin.",
     description:
@@ -221,7 +221,7 @@ export const treatments: Treatment[] = [
     name: "Hot Stone Massage",
     category: "luxury-rituals",
     featured: false,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription:
       "Heated basalt stones that relax muscles and provide deep relief from tension.",
     description:
@@ -241,7 +241,7 @@ export const treatments: Treatment[] = [
     name: "Body Scrub",
     category: "body-scrub-cream",
     featured: false,
-    duration: "45 / 60 min",
+    duration: "60 / 90 min",
     shortDescription:
       "Exfoliation with natural ingredients that removes dead skin and improves circulation.",
     description:
@@ -307,7 +307,7 @@ export const treatments: Treatment[] = [
     name: "Head & Shoulder Massage",
     category: "wellness-therapies",
     featured: false,
-    duration: "30 / 45 min",
+    duration: "45 min",
     shortDescription:
       "Relieves muscle spasms and improves circulation to reduce headache pain.",
     description:
@@ -327,7 +327,7 @@ export const treatments: Treatment[] = [
     name: "Foot Reflexology",
     category: "wellness-therapies",
     featured: false,
-    duration: "30 / 45 min",
+    duration: "45 min",
     shortDescription: "Gentle pressure-point therapy for the feet to support wellness.",
     description:
       "Reflexology is a type of therapy that uses gentle pressure on specific points along your feet (and possibly on your hands or ears as well) to help you feel better.",
@@ -346,7 +346,7 @@ export const treatments: Treatment[] = [
     name: "Deep Tissue Massage",
     category: "signature-therapies",
     featured: true,
-    duration: "60 / 90 min",
+    duration: "60 / 90 / 120 min",
     shortDescription:
       "Slow, firm pressure that targets deeper layers of muscle and connective tissue.",
     description:
@@ -366,7 +366,7 @@ export const treatments: Treatment[] = [
     name: "Steam Bath",
     category: "spa-facilities",
     featured: false,
-    duration: "20 / 30 min",
+    duration: "20 min",
     shortDescription:
       "Opens pores, detoxifies and eases tension in a warm steam room.",
     description:
@@ -386,7 +386,7 @@ export const treatments: Treatment[] = [
     name: "Jacuzzi Bath",
     category: "spa-facilities",
     featured: false,
-    duration: "20 / 30 min",
+    duration: "30 min",
     shortDescription:
       "Melts away stress and soothes tired muscles in warm, jetted water.",
     description:

@@ -103,7 +103,6 @@ interface HeroProps {
   primaryCta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
   size?: "full" | "page";
-  showScroll?: boolean;
   watchLabel?: string;
   layout?: "left" | "center-card";
   waveDivider?: boolean;
@@ -121,7 +120,6 @@ export default function Hero({
   primaryCta,
   secondaryCta,
   size = "full",
-  showScroll = false,
   watchLabel,
   layout = "left",
   waveDivider = false,
@@ -230,8 +228,8 @@ export default function Hero({
           {subtext && (
             <p
               className={cn(
-                "text-balance font-light leading-relaxed tracking-[0.01em] text-ivory/80 text-[0.975rem] sm:text-base",
-                centered ? "mx-auto mt-8 max-w-xl" : "mt-6 max-w-md",
+                "text-balance font-light leading-relaxed tracking-[0.01em] text-ivory/80 text-[1.0625rem] sm:text-lg",
+                centered ? "mx-auto mt-8 max-w-2xl" : "mt-6 max-w-lg",
               )}
             >
               {centered ? (
@@ -299,14 +297,6 @@ export default function Hero({
         </div>
       )}
 
-      {showScroll && (
-        <div className="absolute bottom-16 right-6 z-10 hidden flex-col items-center gap-3 text-ivory/70 sm:right-10 md:flex">
-          <span className="text-[0.65rem] tracking-[0.3em] [writing-mode:vertical-rl]">
-            SCROLL
-          </span>
-          <span className="h-10 w-px animate-pulse bg-ivory/50" />
-        </div>
-      )}
     </section>
   );
 }

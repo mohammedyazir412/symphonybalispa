@@ -8,6 +8,8 @@ import {
   getTreatmentBySlug,
   getRelatedTreatments,
 } from "@/data/treatments";
+import { getTreatmentPrices } from "@/data/pricing";
+import PriceOptions from "@/components/PriceOptions";
 import { img } from "@/lib/images";
 import Divider from "@/components/Divider";
 import Reveal from "@/components/Reveal";
@@ -66,6 +68,7 @@ export default async function TreatmentDetailPage({
   const treatment = getTreatmentBySlug(slug);
   if (!treatment) notFound();
 
+  const prices = getTreatmentPrices(treatment.slug);
   const related = getRelatedTreatments(treatment);
 
   return (
@@ -106,7 +109,7 @@ export default async function TreatmentDetailPage({
 
             <Reveal delay={80} className="mt-12">
               <SectionHeading eyebrow="The Experience" heading="What to Expect" />
-              <p className="mt-5 max-w-xl text-[0.95rem] leading-relaxed text-ink/70">
+              <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-ink/70">
                 {treatment.experience}
               </p>
             </Reveal>
@@ -117,9 +120,9 @@ export default async function TreatmentDetailPage({
                 {treatment.benefits.map((benefit) => (
                   <li
                     key={benefit}
-                    className="flex items-start gap-3 text-[0.925rem] leading-relaxed text-ink/70"
+                    className="flex items-start gap-3 text-[1.0625rem] leading-relaxed text-ink/70"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" />
                     {benefit}
                   </li>
                 ))}
@@ -129,7 +132,7 @@ export default async function TreatmentDetailPage({
             {treatment.safetyNotes && (
               <Reveal delay={180} className="mt-12">
                 <SectionHeading eyebrow="Safety & Care" heading="Before Your Session" />
-                <p className="mt-5 max-w-xl text-[0.9rem] leading-relaxed text-ink/65">
+                <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-ink/65">
                   {treatment.safetyNotes}
                 </p>
               </Reveal>
@@ -147,6 +150,15 @@ export default async function TreatmentDetailPage({
           <Reveal delay={100}>
             <div className="border border-ink/10 bg-cream p-8">
               <p className="eyebrow mb-6">Treatment Details</p>
+              {prices.length > 0 && (
+                <div className="mb-7">
+                  <PriceOptions
+                    slug={treatment.slug}
+                    name={treatment.name}
+                    options={prices}
+                  />
+                </div>
+              )}
               <dl className="space-y-5 text-[0.875rem]">
                 <div className="flex items-start justify-between gap-4 border-b border-ink/10 pb-4">
                   <dt className="text-ink/50">Duration</dt>

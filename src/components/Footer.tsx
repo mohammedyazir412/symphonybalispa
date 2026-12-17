@@ -110,15 +110,17 @@ export default function Footer() {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                href={`mailto:${locations[0].email}`}
-                className="flex items-center gap-2 transition-colors hover:text-gold"
-              >
-                <IconMail className="h-3.5 w-3.5 shrink-0 text-gold" />
-                {locations[0].email}
-              </a>
-            </li>
+            {locations.map((loc) => (
+              <li key={loc.email}>
+                <a
+                  href={`mailto:${loc.email}`}
+                  className="flex items-center gap-2 transition-colors hover:text-gold"
+                >
+                  <IconMail className="h-3.5 w-3.5 shrink-0 text-gold" />
+                  {loc.email}
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

@@ -36,7 +36,7 @@ export default function CTASection({
           <h2 className="mx-auto mt-4 max-w-2xl text-balance font-display text-4xl leading-[1.1] sm:text-5xl">
             {heading}
           </h2>
-          <p className="mx-auto mt-5 max-w-md text-balance text-[0.95rem] leading-relaxed text-ivory/75">
+          <p className="mx-auto mt-5 max-w-lg text-balance text-[1.0625rem] leading-relaxed sm:text-lg text-ivory/75">
             {description}
           </p>
 

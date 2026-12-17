@@ -39,7 +39,7 @@ export default function SectionHeading({
       {description && (
         <p
           className={cn(
-            "mt-4 text-balance text-[0.975rem] leading-relaxed sm:text-base",
+            "mt-4 text-balance text-[1.0625rem] leading-relaxed sm:text-lg",
             tone === "dark" ? "text-ink/70" : "text-ivory/70",
           )}
         >

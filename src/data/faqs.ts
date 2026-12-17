@@ -27,7 +27,7 @@ export const faqs = [
   {
     question: "How long does a treatment take?",
     answer:
-      "Most treatments run 60 or 90 minutes. Exact durations are listed on each treatment page — reach out if you'd like a recommendation.",
+      "Most massages are available for 60, 90 or 120 minutes. Exact durations and prices are listed on each treatment page — reach out if you'd like a recommendation.",
   },
   {
     question: "Where are you located?",

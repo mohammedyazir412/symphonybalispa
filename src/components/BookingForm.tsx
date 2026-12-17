@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { treatments } from "@/data/treatments";
+import { combos, getBookingOptions, memberships } from "@/data/pricing";
 import { locationsContact } from "@/data/site";
 import { IconWhatsapp, IconArrowRight, IconClose } from "@/components/icons";
 import Toast from "@/components/Toast";
@@ -24,6 +25,7 @@ interface FormState {
   phone: string;
   location: string;
   treatment: string;
+  option: string;
   date: string;
   time: string;
   guests: string;
@@ -35,11 +37,19 @@ const emptyState: FormState = {
   phone: "",
   location: "",
   treatment: "",
+  option: "",
   date: "",
   time: "",
   guests: "1",
   message: "",
 };
+
+/** Keeps a valid choice; otherwise picks the only option, or leaves it blank. */
+function resolveOption(treatment: string, option = "") {
+  const options = getBookingOptions(treatment);
+  if (options.some((o) => o.id === option)) return option;
+  return options.length === 1 ? options[0].id : "";
+}
 
 const inputClasses =
   "w-full border border-ink/20 bg-ivory px-4 py-3 text-[0.9rem] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-gold";
@@ -51,6 +61,10 @@ export default function BookingForm() {
   const [form, setForm] = useState<FormState>(() => ({
     ...emptyState,
     treatment: searchParams.get("treatment") ?? "",
+    option: resolveOption(
+      searchParams.get("treatment") ?? "",
+      searchParams.get("option") ?? "",
+    ),
     location: searchParams.get("location") ?? "",
   }));
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
@@ -59,6 +73,8 @@ export default function BookingForm() {
   const [showWhatsappModal, setShowWhatsappModal] = useState(false);
 
   const locations = useMemo(() => Object.values(locationsContact), []);
+
+  const bookingOptions = getBookingOptions(form.treatment);
 
   const update = (field: keyof FormState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -71,6 +87,8 @@ export default function BookingForm() {
       next.phone = "Please enter a valid phone number.";
     if (!form.location) next.location = "Please choose a location.";
     if (!form.treatment) next.treatment = "Please choose a treatment.";
+    else if (bookingOptions.length > 0 && !form.option)
+      next.option = "Please choose a duration.";
 
     if (!form.date) {
       next.date = "Please choose a preferred date.";
@@ -102,12 +120,16 @@ export default function BookingForm() {
   };
 
   const buildWhatsappHref = (loc: (typeof locations)[number]) => {
-    const treatment = treatments.find((t) => t.slug === form.treatment);
+    const treatment =
+      treatments.find((t) => t.slug === form.treatment) ??
+      [...memberships, ...combos].find((o) => o.id === form.treatment);
+    const option = bookingOptions.find((o) => o.id === form.option);
     const lines = [
       `Hi Symphony Bali Spa, I'd like to book an appointment.`,
       form.name && `Name: ${form.name}`,
       form.phone && `Phone: ${form.phone}`,
       treatment && `Treatment: ${treatment.name}`,
+      option && `Duration & price: ${option.text}`,
       form.date && `Preferred date: ${form.date}`,
       form.time && `Preferred time: ${form.time}`,
       form.guests && `Guests: ${form.guests}`,
@@ -239,18 +261,68 @@ export default function BookingForm() {
             id="treatment"
             className={inputClasses}
             value={form.treatment}
-            onChange={(e) => update("treatment", e.target.value)}
+            onChange={(e) => {
+              const treatment = e.target.value;
+              // Keep the chosen minutes when the new treatment offers them too.
+              setForm((prev) => ({
+                ...prev,
+                treatment,
+                option: resolveOption(treatment, prev.option),
+              }));
+            }}
             aria-invalid={Boolean(errors.treatment)}
           >
             <option value="">Select a treatment</option>
-            {treatments.map((t) => (
-              <option key={t.slug} value={t.slug}>
-                {t.name}
-              </option>
-            ))}
+            <optgroup label="Treatments">
+              {treatments.map((t) => (
+                <option key={t.slug} value={t.slug}>
+                  {t.name}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Special Combos">
+              {combos.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.name}
+                </option>
+              ))}
+            </optgroup>
+            <optgroup label="Memberships">
+              {memberships.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.name}
+                </option>
+              ))}
+            </optgroup>
           </select>
           {errors.treatment && (
             <p className="mt-1.5 text-xs text-red-700">{errors.treatment}</p>
+          )}
+        </div>
+
+        <div>
+          <label className={labelClasses} htmlFor="option">
+            Duration & Price
+          </label>
+          <select
+            id="option"
+            className={`${inputClasses} disabled:opacity-60`}
+            value={form.option}
+            disabled={bookingOptions.length === 0}
+            onChange={(e) => update("option", e.target.value)}
+            aria-invalid={Boolean(errors.option)}
+          >
+            <option value="">
+              {form.treatment ? "Select a duration" : "Choose a treatment first"}
+            </option>
+            {bookingOptions.map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.text}
+              </option>
+            ))}
+          </select>
+          {errors.option && (
+            <p className="mt-1.5 text-xs text-red-700">{errors.option}</p>
           )}
         </div>
 

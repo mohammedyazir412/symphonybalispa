@@ -5,10 +5,12 @@ import AboutSection from "@/components/AboutSection";
 import SectionHeading from "@/components/SectionHeading";
 import Divider from "@/components/Divider";
 import TreatmentGrid from "@/components/TreatmentGrid";
+import OffersSection from "@/components/OffersSection";
 import AmenitySection from "@/components/AmenitySection";
 import LocationCard from "@/components/LocationCard";
 import Testimonials from "@/components/Testimonials";
 import ReviewBadges from "@/components/ReviewBadges";
+import InstagramFeed from "@/components/InstagramFeed";
 import CTASection from "@/components/CTASection";
 import Reveal from "@/components/Reveal";
 import { getFeaturedTreatments } from "@/data/treatments";
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const featured = getFeaturedTreatments();
+  const featured = getFeaturedTreatments().slice(0, 3);
 
   return (
     <>
@@ -42,7 +44,6 @@ export default function HomePage() {
         layout="center-card"
         waveDivider
         waveFill="ivory"
-        showScroll
       />
 
       <AboutSection
@@ -81,6 +82,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <OffersSection />
 
       <AmenitySection
         eyebrow=""
@@ -124,6 +127,8 @@ export default function HomePage() {
       <ReviewBadges />
 
       <Testimonials />
+
+      <InstagramFeed />
 
       <CTASection
         eyebrow="Find Your Inner Calm"
